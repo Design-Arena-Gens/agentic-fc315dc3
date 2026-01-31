@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply min-h-screen bg-slate-950 text-slate-100 transition-colors duration-500;
+}
+
+html.light body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+html.light .gradient-border::before {
+  background: linear-gradient(120deg, rgba(33, 150, 243, 0.4), rgba(0, 200, 170, 0.4), rgba(255, 145, 0, 0.3));
+  opacity: 1;
+}
+
+.gradient-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg, rgba(98, 218, 255, 0.7), rgba(59, 107, 245, 0.9), rgba(255, 193, 149, 0.8));
+  opacity: 0.8;
+}
